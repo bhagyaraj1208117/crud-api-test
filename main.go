@@ -11,10 +11,12 @@ import (
 var db *gorm.DB
 
 func DBconnect() {
-	dsn := "host=aws-1-ap-southeast-1.pooler.supabase.com user=postgres.fwivaspkgzhrhhyudbdp password=nxtwave02025 dbname=postgres port=6543 sslmode=require TimeZone=Asia/Shanghai"
+	dsn := "host=aws-1-ap-southeast-1.pooler.supabase.com user=postgres.fwivaspkgzhrhhyudbdp password=nxtwave02025 dbname=postgres port=5432 sslmode=require TimeZone=Asia/Shanghai statement_cache_mode=describe"
 
 	var err error
-	db, err = gorm.Open(postgres.Open(dsn))
+	db, err = gorm.Open(postgres.Open(dsn), &gorm.Config{
+		PrepareStmt: false,
+	})
 	if err != nil {
 		log.Fatalf("Unable to connect to database: %v\n", err)
 	}
